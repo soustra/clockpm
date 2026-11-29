@@ -17,11 +17,47 @@ html,body{height:100%;background:var(--bg);overflow:hidden;color:var(--subc);
 .half.t span{top:0}.half.b span{bottom:0}
 .flip::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(2px,calc(var(--cw)*.012));transform:translateY(-50%);background:var(--hinge);z-index:5}
 .leaf{z-index:3}
-.leaf.t.go{animation:ft .3s ease-in forwards}
+.flip.go .leaf.t{animation:ft .3s ease-in forwards}
 .leaf.b{transform:rotateX(90deg)}
-.leaf.b.go{animation:fb .3s ease-out .3s forwards}
+.flip.go .leaf.b{animation:fb .3s ease-out .3s forwards}
 @keyframes ft{to{transform:rotateX(-90deg)}}
 @keyframes fb{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+/* ---- retro mechanical split-flap ---- */
+body.flip-retro .flip{perspective:calc(var(--cw)*2.5)}
+body.flip-retro .half::after{content:"";position:absolute;inset:0;opacity:0;pointer-events:none;border-radius:inherit}
+body.flip-retro .lt::after{background:linear-gradient(to top,rgba(0,0,0,.75),rgba(0,0,0,.35))}
+body.flip-retro .lb::after{background:linear-gradient(to bottom,rgba(0,0,0,.7),rgba(0,0,0,.25))}
+body.flip-retro .sb::after{background:linear-gradient(to bottom,rgba(0,0,0,.6),rgba(0,0,0,0) 85%)}
+body.flip-retro .st::after{background:rgba(0,0,0,.45)}
+body.flip-retro .flip.go .leaf{will-change:transform}
+body.flip-retro .flip.go .lt{animation:rt .3s cubic-bezier(.55,.05,.9,.4) forwards}
+body.flip-retro .flip.go .lb{animation:rb .44s linear .3s forwards}
+body.flip-retro .flip.go .lt::after{animation:rtS .3s cubic-bezier(.55,.05,.9,.4) forwards}
+body.flip-retro .flip.go .lb::after{animation:rbS .22s ease-out .3s forwards}
+body.flip-retro .flip.go .sb::after{animation:sbS .52s linear forwards}
+body.flip-retro .flip.go .st::after{animation:stS .6s ease-out forwards}
+@keyframes rt{from{transform:rotateX(0)}to{transform:rotateX(-90deg)}}
+@keyframes rb{0%{transform:rotateX(90deg);animation-timing-function:cubic-bezier(.4,0,1,1)}
+  50%{transform:rotateX(0);animation-timing-function:cubic-bezier(0,0,.4,1)}
+  64%{transform:rotateX(9deg);animation-timing-function:cubic-bezier(.6,0,1,1)}
+  78%{transform:rotateX(0);animation-timing-function:cubic-bezier(0,0,.4,1)}
+  88%{transform:rotateX(2.5deg);animation-timing-function:ease-in}100%{transform:rotateX(0)}}
+@keyframes rtS{from{opacity:0}to{opacity:1}}
+@keyframes rbS{from{opacity:1}to{opacity:0}}
+@keyframes sbS{0%{opacity:0}55%{opacity:1}100%{opacity:0}}
+@keyframes stS{0%{opacity:1}100%{opacity:0}}
+/* hinge with gap + pins on both sides */
+body.flip-retro .flip::after{height:max(2px,calc(var(--cw)*.008))}
+body.flip-retro .flip::before{content:"";position:absolute;z-index:6;top:50%;left:calc(var(--cw)*-.012);right:calc(var(--cw)*-.012);
+  height:calc(var(--cw)*.07);transform:translateY(-50%);pointer-events:none;
+  background:linear-gradient(var(--hinge),var(--hinge)) left center/calc(var(--cw)*.03) 100% no-repeat,
+    linear-gradient(var(--hinge),var(--hinge)) right center/calc(var(--cw)*.03) 100% no-repeat;border-radius:calc(var(--cw)*.01)}
+body.minimal.flip-retro .flip::before{display:none}
+/* minimal: no card bg, so shade the digit itself instead of an overlay */
+body.minimal.flip-retro .half::after{display:none}
+body.minimal.flip-retro .flip.go .lt span{animation:mS .3s ease-in forwards}
+body.minimal.flip-retro .flip.go .st span{animation:mS .6s ease-out reverse}
+@keyframes mS{from{opacity:1}to{opacity:.35}}
 .sub{position:absolute;z-index:6;font-family:system-ui,"Noto Sans KR",sans-serif;font-weight:500;color:var(--subc);
   font-size:calc(var(--cw)*.055);letter-spacing:.02em}
 .sub.top{top:6%;left:0;right:0;text-align:center}
