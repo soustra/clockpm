@@ -25,7 +25,7 @@ html,body{height:100%;background:var(--bg);overflow:hidden;color:var(--subc);
 .sub{position:absolute;z-index:6;font-family:system-ui,"Noto Sans KR",sans-serif;font-weight:500;color:var(--subc);
   font-size:calc(var(--cw)*.055);letter-spacing:.02em}
 .sub.top{top:6%;left:0;right:0;text-align:center}
-.sub.sec{right:9%;bottom:6%;font-variant-numeric:tabular-nums}
+.sub.sec{right:8%;bottom:5%;font-size:calc(var(--cw)*.0825);line-height:1;font-variant-numeric:tabular-nums}
 .sub.ampm{left:9%;bottom:6%}
 body.hideDate .sub.top{display:none}
 body.hideSec .sub.sec{display:none}
