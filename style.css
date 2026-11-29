@@ -33,11 +33,12 @@ body.hideSec .sub.sec{display:none}
 body.minimal .card,body.minimal .half{background:transparent}
 body.minimal .flip::after{display:none}
 /* dust */
-#dust{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:.5em;
-  font-size:clamp(11px,1.6vmin,16px);color:var(--subc);opacity:.7;font-variant-numeric:tabular-nums;white-space:nowrap}
-#dust .dot{width:.8em;height:.8em;border-radius:50%;background:var(--dust);box-shadow:0 0 .5em var(--dust);transition:opacity .6s}
+#dust{position:absolute;left:0;top:calc(100% + clamp(8px,2vmin,22px));display:flex;align-items:center;gap:.55em;z-index:2;
+  font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;font-weight:500;line-height:1;
+  font-size:clamp(16px,2.8vmin,30px);color:var(--subc);opacity:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+#dust .dot{flex:none;width:clamp(14px,2.6vmin,28px);height:clamp(14px,2.6vmin,28px);border-radius:50%;background:var(--dust);box-shadow:0 0 clamp(7px,1.3vmin,14px) var(--dust);transition:opacity .6s}
 #dust.stale .dot{opacity:.35;box-shadow:none}
-#dust small{font-size:.75em;opacity:.7;margin-left:.2em}
+#dust small{font-size:.7em;opacity:.75;margin-left:.2em}
 body.dust-off #dust,body.dust-glow #dust,body.dust-dot #dustVals{display:none}
 body.dust-glow .card{box-shadow:0 0 calc(var(--cw)*.06) calc(var(--cw)*-.01) var(--dust),inset 0 0 0 1px var(--dust)}
 #dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:50;transition:opacity 2s}
