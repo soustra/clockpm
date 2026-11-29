@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Flip Clock</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gfont" rel="stylesheet" href="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="dim"></div>
+<main id="stage">
+  <div id="clock">
+    <div class="card" id="cardH">
+      <div class="sub top" id="dateText"></div>
+      <div class="flip" id="flipH"></div>
+      <div class="sub ampm" id="ampm"></div>
+    </div>
+    <div class="card" id="cardM">
+      <div class="sub top" id="dayText"></div>
+      <div class="flip" id="flipM"></div>
+      <div class="sub sec" id="secText"></div>
+    </div>
+  </div>
+  <div id="dust" class="stale"><span class="dot"></span><span id="dustVals"></span></div>
+</main>
+
+<button id="gear" aria-label="설정">⚙</button>
+
+<div id="panel" hidden>
+  <div class="pbox">
+    <header><h2>설정</h2><button id="closeP">✕</button></header>
+    <section><h3>글꼴</h3>
+      <label>글꼴 <select id="s_font"></select></label>
+      <label>굵기 <select id="s_weight"><option value="400">보통 400</option><option value="500">500</option><option value="600">600</option><option value="700">굵게 700</option><option value="800">800</option><option value="900">아주 굵게 900</option></select></label>
+      <label>숫자 크기 <input type="range" id="s_size" min="40" max="85" step="1"><output id="o_size"></output></label>
+    </section>
+    <section><h3>디자인</h3>
+      <label>테마 <select id="s_theme"></select></label>
+      <label><input type="checkbox" id="s_customOn"> 사용자 색상 사용</label>
+      <label>숫자 색 <input type="color" id="s_cDigit"></label>
+      <label>카드 색 <input type="color" id="s_cCard"></label>
+    </section>
+    <section><h3>시간 · 날짜</h3>
+      <label><input type="checkbox" id="s_h12"> 12시간제</label>
+      <label><input type="checkbox" id="s_showSec"> 초 표시</label>
+      <label><input type="checkbox" id="s_showDate"> 날짜·요일 표시</label>
+      <label>날짜 형식 <select id="s_dateFmt">
+        <option value="yy">26. 11. 29.</option><option value="yyyy">2026. 11. 29.</option>
+        <option value="md">11월 29일</option><option value="iso">2026-11-29</option></select></label>
+    </section>
+    <section><h3>밝기</h3>
+      <label>밝기 <input type="range" id="s_bright" min="10" max="100" step="5"><output id="o_bright"></output></label>
+      <label><input type="checkbox" id="s_nightOn"> 야간 자동 어둡게</label>
+      <label>시작 <input type="time" id="s_nightFrom"> 종료 <input type="time" id="s_nightTo"></label>
+      <label>야간 밝기 <input type="range" id="s_nightBright" min="5" max="100" step="5"><output id="o_nightBright"></output></label>
+      <label><input type="checkbox" id="s_shift"> 번인 방지 (픽셀 이동)</label>
+    </section>
+    <section><h3>미세먼지</h3>
+      <label>표시 방식 <select id="s_dustStyle"><option value="vals">점+수치</option><option value="dot">점만</option><option value="glow">카드 테두리 빛</option><option value="off">끄기</option></select></label>
+      <label><input type="checkbox" id="s_geo"> 현재 위치 사용 (HTTPS 필요)</label>
+      <label>도시 <select id="s_city"></select></label>
+      <button id="refreshDust">지금 새로고침</button>
+    </section>
+    <section><h3>화면</h3>
+      <button id="fsBtn">전체 화면 전환</button>
+      <p id="wlStatus" class="note"></p>
+    </section>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+:root{--bg:#000;--card:#0e0e0e;--digit:#999;--subc:#8a8a8a;--hinge:#000;--glow:none;
+  --cw:min(40vw,62vh);--dsize:65;--font:system-ui,sans-serif;--weight:700;--dust:#555}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden;color:var(--subc);
+  font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;-webkit-user-select:none;user-select:none}
+#stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:calc(var(--cw)*.07);transition:transform 2s ease}
+#clock{display:flex;gap:calc(var(--cw)*.08)}
+.card{position:relative;width:var(--cw);height:var(--cw);border-radius:10%;background:var(--card);
+  font-family:var(--font);font-weight:var(--weight);transition:box-shadow .6s}
+.flip{position:absolute;inset:0;perspective:calc(var(--cw)*3);border-radius:inherit}
+.half{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:var(--card);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.half.t{top:0;border-radius:calc(var(--cw)*.1) calc(var(--cw)*.1) 0 0;transform-origin:50% 100%}
+.half.b{bottom:0;border-radius:0 0 calc(var(--cw)*.1) calc(var(--cw)*.1);transform-origin:50% 0}
+.half span{position:absolute;left:0;right:0;height:var(--cw);display:flex;align-items:center;justify-content:center;
+  font-size:calc(var(--cw)*var(--dsize)/100);line-height:1;color:var(--digit);text-shadow:var(--glow);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.half.t span{top:0}.half.b span{bottom:0}
+.flip::after{content:"";position:absolute;left:0;right:0;top:50%;height:max(2px,calc(var(--cw)*.012));transform:translateY(-50%);background:var(--hinge);z-index:5}
+.leaf{z-index:3}
+.leaf.t.go{animation:ft .3s ease-in forwards}
+.leaf.b{transform:rotateX(90deg)}
+.leaf.b.go{animation:fb .3s ease-out .3s forwards}
+@keyframes ft{to{transform:rotateX(-90deg)}}
+@keyframes fb{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
+.sub{position:absolute;z-index:6;font-family:system-ui,"Noto Sans KR",sans-serif;font-weight:500;color:var(--subc);
+  font-size:calc(var(--cw)*.055);letter-spacing:.02em}
+.sub.top{top:6%;left:0;right:0;text-align:center}
+.sub.sec{right:9%;bottom:6%;font-variant-numeric:tabular-nums}
+.sub.ampm{left:9%;bottom:6%}
+body.hideDate .sub.top{display:none}
+body.hideSec .sub.sec{display:none}
+/* minimal */
+body.minimal .card,body.minimal .half{background:transparent}
+body.minimal .flip::after{display:none}
+/* dust */
+#dust{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:.5em;
+  font-size:clamp(11px,1.6vmin,16px);color:var(--subc);opacity:.7;font-variant-numeric:tabular-nums;white-space:nowrap}
+#dust .dot{width:.8em;height:.8em;border-radius:50%;background:var(--dust);box-shadow:0 0 .5em var(--dust);transition:opacity .6s}
+#dust.stale .dot{opacity:.35;box-shadow:none}
+#dust small{font-size:.75em;opacity:.7;margin-left:.2em}
+body.dust-off #dust,body.dust-glow #dust,body.dust-dot #dustVals{display:none}
+body.dust-glow .card{box-shadow:0 0 calc(var(--cw)*.06) calc(var(--cw)*-.01) var(--dust),inset 0 0 0 1px var(--dust)}
+#dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:50;transition:opacity 2s}
+#gear{position:fixed;right:20px;top:20px;z-index:60;width:56px;height:56px;border-radius:50%;border:none;font-size:30px;
+  background:rgba(60,60,60,.7);color:#ddd;opacity:0;pointer-events:none;transition:opacity .4s}
+#gear.show{opacity:1;pointer-events:auto}
+#panel{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;justify-content:flex-end}
+#panel[hidden]{display:none}
+.pbox{width:min(440px,92vw);height:100%;overflow-y:auto;background:#1b1b1d;color:#ddd;padding:16px 20px 40px;font-size:16px;font-family:system-ui,"Noto Sans KR",sans-serif}
+.pbox header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pbox header button{font-size:22px;background:none;border:none;color:#ddd;padding:6px 10px}
+.pbox h3{font-size:14px;color:#8ab4f8;margin:18px 0 8px}
+.pbox label{display:flex;align-items:center;gap:8px;margin:8px 0;flex-wrap:wrap}
+.pbox select,.pbox input[type=time]{background:#2a2a2e;color:#eee;border:1px solid #444;border-radius:6px;padding:6px;font-size:15px}
+.pbox input[type=range]{flex:1;min-width:120px}
+.pbox input[type=checkbox]{width:20px;height:20px}
+.pbox button:not(#closeP){background:#2f5fd0;color:#fff;border:none;border-radius:8px;padding:10px 14px;font-size:15px;margin:4px 0}
+.note{font-size:13px;color:#999;margin-top:6px}
