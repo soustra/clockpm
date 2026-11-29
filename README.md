@@ -16,16 +16,16 @@
 `http://192.168.x.x` 주소나 파일(`file://`)로 열면 시계와 미세먼지는 동작하지만, 위치 대신 **설정에서 선택한 도시**가 사용되고 앱 설치/화면 켜짐 유지는 안 될 수 있습니다. 이 경우 태블릿 설정 > 디스플레이 > 화면 자동 꺼짐 시간을 늘리세요.
 
 ## 방법 1: GitHub Pages (권장)
-1. github.com 가입 후 오른쪽 위 **+ > New repository** → 이름 `flipclock`, Public → Create.
+1. github.com 가입 후 오른쪽 위 **+ > New repository** → 이름 `clockpm`, Public → Create.
 2. **uploading an existing file** 링크 클릭 → 이 폴더의 `index.html, style.css, app.js, manifest.json, sw.js, icons 폴더`를 끌어다 놓기 → Commit changes.
 3. 저장소 **Settings > Pages** → Source: `Deploy from a branch`, Branch: `main` / `(root)` → Save.
-4. 1~2분 후 `https://<아이디>.github.io/flipclock/` 주소가 생깁니다.
+4. 1~2분 후 `https://<아이디>.github.io/clockpm/` 주소가 생깁니다.
 5. 탭 S3의 Chrome에서 주소 접속 → 메뉴(⋮) > **홈 화면에 추가**(또는 앱 설치).
 6. 홈 화면 아이콘으로 실행하면 가로 전체 화면으로 뜹니다. 위치 권한을 허용하면 현재 위치 미세먼지가 표시됩니다.
 
 ## 방법 2: 같은 와이파이의 PC에서 서버 실행
 ```bash
-cd flipclock
+cd clockpm
 python3 -m http.server 8000
 ```
 태블릿 Chrome에서 `http://<PC의 IP>:8000` 접속. (HTTPS가 아니므로 위치·설치·Wake Lock 제한 → 설정에서 도시 선택)
