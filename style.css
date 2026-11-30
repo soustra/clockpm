@@ -71,9 +71,16 @@ body.minimal .flip::after{display:none}
 /* dust */
 #dust{position:absolute;left:0;top:calc(100% + clamp(8px,2vmin,22px));display:flex;align-items:center;gap:.55em;z-index:2;
   font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;font-weight:500;line-height:1;
-  font-size:clamp(16px,2.8vmin,30px);color:var(--subc);opacity:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+  font-size:clamp(16px,2.8vmin,30px);color:var(--subc);opacity:.9;font-variant-numeric:tabular-nums;white-space:nowrap;
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#dust::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:max(calc(100% + 16px),44px);height:max(calc(100% + 16px),44px)}
 #dust .dot{flex:none;width:clamp(14px,2.6vmin,28px);height:clamp(14px,2.6vmin,28px);border-radius:50%;background:var(--dust);box-shadow:0 0 clamp(7px,1.3vmin,14px) var(--dust);transition:opacity .6s}
 #dust.stale .dot{opacity:.35;box-shadow:none}
+#dust.loading .dot{animation:dustPulse .9s ease-in-out infinite}
+#dust.flash .dot{animation:dustFlash .6s ease-out}
+@keyframes dustPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+@keyframes dustFlash{0%{filter:brightness(1);transform:scale(1)}30%{filter:brightness(1.8);transform:scale(1.25)}100%{filter:brightness(1);transform:scale(1)}}
 #dust small{font-size:.7em;opacity:.75;margin-left:.2em}
 body.dust-off #dust,body.dust-glow #dust,body.dust-dot #dustVals{display:none}
 body.dust-glow .card{box-shadow:0 0 calc(var(--cw)*.06) calc(var(--cw)*-.01) var(--dust),inset 0 0 0 1px var(--dust)}

@@ -153,12 +153,29 @@ function getLoc(){
       ()=>res(fb),{timeout:10000,maximumAge:3600000});
   });
 }
+let dustBusy=0,dustLast=-Infinity,dustTimer=0;
+/* resolves true only when fresh, usable data was rendered */
 async function fetchDust(){
+  dustBusy++;dustLast=performance.now();
+  try{return await loadDust();}finally{dustBusy--;}
+}
+function schedDust(){clearInterval(dustTimer);dustTimer=setInterval(fetchDust,30*60000);}
+async function tapDust(){
+  if(dustBusy||performance.now()-dustLast<5000)return;
+  const c=$('dust').classList;c.remove('flash');c.add('loading');schedDust();
+  let ok=false;
+  try{ok=await fetchDust();}finally{c.remove('loading');}
+  if(ok)c.add('flash');
+}
+async function loadDust(){
   const l=await getLoc();
   const url=`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${l.lat}&longitude=${l.lon}&current=pm10,pm2_5&timezone=Asia%2FSeoul`;
-  try{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(r.status);
-    const j=await r.json();const data={j,name:l.name,at:Date.now()};store.set('fc_dust',data);renderDust(data);}
-  catch(e){const c=store.get('fc_dust',null);if(c)renderDust(c,true);else{$('dust').classList.add('stale');}}
+  const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000); // a hung request must not block later taps
+  try{const r=await fetch(url,{cache:'no-store',signal:ac.signal});if(!r.ok)throw new Error(r.status);
+    const j=await r.json();const data={j,name:l.name,at:Date.now()};store.set('fc_dust',data);renderDust(data);
+    return !$('dust').classList.contains('stale');}
+  catch(e){const c=store.get('fc_dust',null);if(c)renderDust(c,true);else{$('dust').classList.add('stale');}return false;}
+  finally{clearTimeout(to);}
 }
 function renderDust(data,stale){
   const cur=(data.j||{}).current||{};
@@ -205,12 +222,15 @@ $('gear').addEventListener('click',()=>{$('panel').hidden=false;$('gear').classL
 $('closeP').addEventListener('click',()=>{$('panel').hidden=true});
 $('panel').addEventListener('click',e=>{if(e.target===$('panel'))$('panel').hidden=true});
 $('fsBtn').addEventListener('click',toggleFS);
-$('refreshDust').addEventListener('click',()=>{loc=null;fetchDust()});
+$('refreshDust').addEventListener('click',()=>{loc=null;schedDust();fetchDust()});
+/* keep the tap from showing the gear, but still do the global handler's audio/wake-lock work */
+$('dust').addEventListener('click',e=>{e.stopPropagation();unlockAudio();reqWake();tapDust();});
+$('dust').addEventListener('animationend',e=>{if(e.animationName==='dustFlash')$('dust').classList.remove('flash');});
 
 /* ---------- init ---------- */
 syncUI();applyAll();tick();
 const cached=store.get('fc_dust',null);if(cached)renderDust(cached,true);
-fetchDust();setInterval(fetchDust,30*60000);
+fetchDust();schedDust();
 window.addEventListener('online',fetchDust);
 reqWake();
 /* dev: ?demo=1 flips both cards every 3s with incrementing numbers */
